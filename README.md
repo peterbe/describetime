@@ -28,6 +28,40 @@ IN RFC3339 FORMAT  1969-12-31T19:00:00-05:00
 IN RFC7231 FORMAT  Thu, 01 Jan 1970 00:00:00 GMT
 ```
 
+## Install
+
+Run this in a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/peterbe/describetime/main/install.sh | bash
+```
+
+The [`install.sh`](install.sh) script:
+
+1. Figures out your operating system and CPU architecture (e.g. macOS on
+   Apple Silicon → `describetime-darwin-arm64`, Linux on Intel/AMD → `describetime-linux-x64`).
+2. Looks up the latest version on
+   [GitHub releases](https://github.com/peterbe/describetime/releases).
+3. Downloads the matching binary to `~/bin/describetime` and makes it executable,
+   creating `~/bin/` if it doesn't already exist.
+4. If `~/bin` isn't already on your `$PATH`, appends
+   `export PATH="$HOME/bin:$PATH"` to your shell config (`~/.zshrc`,
+   `~/.bashrc`/`~/.bash_profile`, or `~/.profile`).
+
+New terminals will find `describetime` automatically. In the terminal where you ran
+the installer, run the `source ...` command it prints (or just open a new
+terminal).
+
+To upgrade, run the same command again. To uninstall, delete `~/bin/describetime`.
+
+If you'd rather read the script before running it:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/peterbe/describetime/main/install.sh -o install.sh
+less install.sh
+bash install.sh
+```
+
 ## Dev
 
 ```sh
