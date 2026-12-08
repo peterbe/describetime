@@ -28,6 +28,10 @@ IN RFC3339 FORMAT  1969-12-31T19:00:00-05:00
 IN RFC7231 FORMAT  Thu, 01 Jan 1970 00:00:00 GMT
 ```
 
+Wrote a blog post about this CLI on my blog:
+
+<https://www.peterbe.com/plog/describetime>
+
 ## Install
 
 Run this in a terminal:
