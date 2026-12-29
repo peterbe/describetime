@@ -32,6 +32,14 @@ Wrote a blog post about this CLI on my blog:
 
 <https://www.peterbe.com/plog/describetime>
 
+## Upgrade
+
+If you have a previous install of `describetime` you can upgrade by running:
+
+```sh
+describetime upgrade
+```
+
 ## Install
 
 Run this in a terminal:
@@ -56,7 +64,7 @@ New terminals will find `describetime` automatically. In the terminal where you 
 the installer, run the `source ...` command it prints (or just open a new
 terminal).
 
-To upgrade, run the same command again. To uninstall, delete `~/bin/describetime`.
+To upgrade, run `describetime upgrade`. To uninstall, delete `~/bin/describetime`.
 
 If you'd rather read the script before running it:
 

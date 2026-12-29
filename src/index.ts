@@ -7,7 +7,8 @@ import { formatRFC3339, formatRFC7231, intlFormatDistance } from "date-fns/fp";
 import { version } from "../package.json";
 import { describeDateDifference } from "./date-difference-exact";
 import { formatInTimezone, MISC_TIMEZONES } from "./timezones";
-import { bold, getTimeZoneName, grey, parseAnyDate } from "./utils";
+import { upgrade } from "./upgrade";
+import { bold, getTimeZoneName, grey, parseAnyDate, red } from "./utils";
 
 const program = new Command();
 
@@ -94,6 +95,18 @@ program
 		console.log(grey("\nIn different time zones"));
 		for (const tz of MISC_TIMEZONES) {
 			console.log(grey(`${tz.label}`.padEnd(18)), bold(formatInTimezone(asDate, tz.ianaZone)));
+		}
+	});
+
+program
+	.command("upgrade")
+	.description("Install the latest version of describetime")
+	.action(async () => {
+		try {
+			await upgrade();
+		} catch (err) {
+			console.error(red(err instanceof Error ? err.message : String(err)));
+			process.exit(1);
 		}
 	});
 
