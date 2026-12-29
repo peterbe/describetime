@@ -11,20 +11,23 @@ permissions:
 jobs:
   publish-releases:
     name: Publish binaries
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.target.os }}
+    defaults:
+      run:
+        shell: bash
 
     strategy:
       matrix:
         target:
-          - target: bun-linux-arm64
+          - os: ubuntu-24.04-arm
             asset_name: describetime-linux-arm64
-          - target: bun-linux-x64
+          - os: ubuntu-latest
             asset_name: describetime-linux-x64
-          - target: bun-windows-x64
+          - os: windows-latest
             asset_name: describetime-windows-x64.exe
-          - target: bun-darwin-arm64
+          - os: macos-latest
             asset_name: describetime-darwin-arm64
-          - target: bun-darwin-x64
+          - os: macos-26-intel
             asset_name: describetime-darwin-x64
 
     steps:
@@ -33,7 +36,7 @@ jobs:
       - run: bun install
       - name: Build
         run: |
-          bun build src/index.ts --compile --minify --sourcemap --bytecode --target=${{ matrix.target.target }} --outfile out/${{ matrix.target.asset_name }}
+          bun compile src/index.ts --production --trim--outfile out/${{ matrix.target.asset_name }}
 
       - name: Upload binaries to release
         uses: svenstaro/upload-release-action@v2
@@ -42,5 +45,3 @@ jobs:
           file: out/${{ matrix.target.asset_name }}
           asset_name: ${{ matrix.target.asset_name }}
           tag: ${{ github.ref }}
-          # overwrite: true
-          # body: "Binary release for ${{ matrix.target.target }}"
