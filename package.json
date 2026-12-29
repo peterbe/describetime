@@ -1,6 +1,6 @@
 {
 	"name": "describetime",
-	"version": "0.0.7",
+	"version": "0.1.0",
 	"description": "A CLI tool for describing a datetime in different formats and timezones",
 	"keywords": [
 		"cli",
