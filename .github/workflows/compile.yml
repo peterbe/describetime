@@ -1,9 +1,10 @@
 name: Compile
 
 # Because it's money and time expensive to start one operating system
-# for every target OS, we now only run this on pushes to main.
+# for every target OS, we only run the full list on pushes to main.
+# Pull requests get a smaller list. See the matrix below.
 on:
-  # pull_request: # temporarily uncomment to debug in pull requests
+  pull_request:
   push:
     branches:
       - main
@@ -20,17 +21,18 @@ jobs:
         shell: bash
     strategy:
       matrix:
-        target:
-          - os: ubuntu-24.04-arm
-            asset_name: describetime-linux-arm64
-          - os: ubuntu-latest
-            asset_name: describetime-linux-x64
-          - os: windows-latest
-            asset_name: describetime-windows-x64.exe
-          - os: macos-latest
-            asset_name: describetime-darwin-arm64
-          - os: macos-26-intel
-            asset_name: describetime-darwin-x64
+        # Pull requests only build on Linux. Pushes to main build on everything.
+        target: >-
+          ${{ fromJSON(github.event_name == 'pull_request' && '[
+            {"os": "ubuntu-24.04-arm", "asset_name": "describetime-linux-arm64"},
+            {"os": "ubuntu-latest", "asset_name": "describetime-linux-x64"}
+          ]' || '[
+            {"os": "ubuntu-24.04-arm", "asset_name": "describetime-linux-arm64"},
+            {"os": "ubuntu-latest", "asset_name": "describetime-linux-x64"},
+            {"os": "windows-latest", "asset_name": "describetime-windows-x64.exe"},
+            {"os": "macos-latest", "asset_name": "describetime-darwin-arm64"},
+            {"os": "macos-26-intel", "asset_name": "describetime-darwin-x64"}
+          ]') }}
 
     steps:
       - uses: actions/checkout@v7
